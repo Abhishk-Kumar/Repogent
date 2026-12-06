@@ -30,7 +30,7 @@ class LLMRouter:
             return None
         from langchain_groq import ChatGroq
         return ChatGroq(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-20b",
             temperature=0,
             max_retries=0,
             timeout=30,
@@ -78,7 +78,7 @@ class LLMRouter:
         """Extract model name from LLM instance for logging."""
         try:
             if provider == "groq":
-                return getattr(instance, "model", "llama-3.3-70b-versatile")
+                return getattr(instance, "model", "openai/gpt-oss-20b")
             elif provider == "mistral":
                 return getattr(instance, "model", "mistral-small-latest")
         except Exception:

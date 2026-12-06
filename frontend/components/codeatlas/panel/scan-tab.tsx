@@ -21,13 +21,13 @@ import { useCodeAtlas } from "@/lib/codeatlas/context"
 import { apiFetch } from "@/lib/codeatlas/config"
 import type { ScanReport, Severity } from "@/lib/codeatlas/types"
 
-const GRADE_COLOR: Record<string, string> = {
-  A: "var(--primary)",
-  B: "var(--primary)",
-  C: "var(--sev-medium)",
-  D: "var(--sev-high)",
-  F: "var(--sev-critical)",
-}
+const METRIC_COLORS = [
+  "bg-indigo-500",
+  "bg-emerald-500",
+  "bg-amber-500",
+  "bg-violet-500",
+  "bg-cyan-500",
+]
 
 const SEVERITY_ORDER: Severity[] = ["critical", "high", "medium", "low"]
 
@@ -80,7 +80,7 @@ function HealthHeader({ report }: { report: ScanReport }) {
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-secondary">
               <motion.div
-                className="h-full rounded-full bg-primary"
+                className={`h-full rounded-full ${METRIC_COLORS[i % METRIC_COLORS.length]}`}
                 initial={{ width: 0 }}
                 animate={{ width: `${m.value}%` }}
                 transition={{ duration: 0.7, delay: 0.1 * i, ease: "easeOut" }}
