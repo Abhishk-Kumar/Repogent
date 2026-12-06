@@ -3,7 +3,7 @@
 
 AI-powered codebase onboarding. Paste a GitHub repo URL and get an interactive dependency graph, an AI assistant that answers questions about the code, and an automated security scan.
 
-**Live demo:** https://YOUR-APP.vercel.app  *(frontend on Vercel)*
+**Live demo:** https://repogent.vercel.app  *(frontend on Vercel)*
 **API:** https://repogent.onrender.com  *(backend on Render, free tier)*
 
 > **Heads up:** the backend runs on Render's free tier and sleeps after 15 minutes of inactivity. The first request after a nap can take 30-60 seconds while it wakes up. The app shows a "waking up" message during this time, so please give it a moment.
