@@ -29,6 +29,14 @@ const METRIC_COLORS = [
   "bg-cyan-500",
 ]
 
+const GRADE_COLOR: Record<string, string> = {
+  A: "text-emerald-500",
+  B: "text-green-500",
+  C: "text-amber-500",
+  D: "text-orange-500",
+  F: "text-red-500",
+}
+
 const SEVERITY_ORDER: Severity[] = ["critical", "high", "medium", "low"]
 
 function HealthHeader({ report }: { report: ScanReport }) {
